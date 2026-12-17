@@ -4,10 +4,12 @@ import { CircleAlert } from 'lucide-react'
 import Button from '../components/Button'
 import Wordmark from '../components/Wordmark'
 import { useAuth } from '../hooks/useAuth'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { validatePhone } from '../utils/validatePhone'
 import stageImage from '../assets/images/stage.webp'
 
 export default function LoginPage() {
+  useDocumentTitle('Log in')
   const navigate = useNavigate()
   const { login } = useAuth()
   const inputRef = useRef(null)
@@ -62,6 +64,7 @@ export default function LoginPage() {
           src={stageImage}
           width={940}
           height={1292}
+          fetchPriority="high"
           alt="A band playing on a small stage with red curtains at a youbloom festival"
           className="absolute inset-0 h-full w-full object-cover object-[50%_42%] lg:object-[50%_85%]"
         />
@@ -100,8 +103,8 @@ export default function LoginPage() {
               aria-describedby={error ? `${errorId} ${helpId}` : helpId}
               className={
                 'mt-2 block h-13 w-full rounded-control border bg-white/55 px-4 font-mono text-base ' +
-                'placeholder:text-muted/70 transition-colors duration-150 ease-out-soft ' +
-                (error ? 'border-error' : 'border-line hover:border-text/30')
+                'placeholder:text-muted transition-colors duration-150 ease-out-soft ' +
+                (error ? 'border-error' : 'border-text/60 hover:border-text/80')
               }
             />
 

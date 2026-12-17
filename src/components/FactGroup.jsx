@@ -2,6 +2,10 @@ import { useId } from 'react'
 
 // One labelled block of facts, written as a semantic description list (<dl>) so assistive
 // technology announces each label together with its value.
+//
+// The label/value layout reacts to the width of the list itself (a container query), measured in
+// the user's text size. So it sits side by side when there is room and stacks when there is not,
+// for example on a phone with large text.
 export default function FactGroup({ title, facts }) {
   const headingId = useId()
 
@@ -13,10 +17,13 @@ export default function FactGroup({ title, facts }) {
       <h2 id={headingId} className="display text-3xl uppercase">
         {title}
       </h2>
-      <dl className="divide-y divide-line">
+      <dl className="@container divide-y divide-line">
         {facts.map(({ label, value, mono }) => (
-          <div key={label} className="grid grid-cols-[7.5rem_1fr] gap-4 py-3 first:pt-0 sm:grid-cols-[10rem_1fr]">
-            <dt className="text-muted">{label}</dt>
+          <div
+            key={label}
+            className="grid gap-1 py-3 first:pt-0 @xs:grid-cols-[7.5rem_1fr] @xs:gap-4 @md:grid-cols-[10rem_1fr]"
+          >
+            <dt className="text-muted [overflow-wrap:anywhere]">{label}</dt>
             <dd className={`min-w-0 [overflow-wrap:anywhere] ${mono ? 'font-mono text-[0.95em]' : ''}`}>{value}</dd>
           </div>
         ))}

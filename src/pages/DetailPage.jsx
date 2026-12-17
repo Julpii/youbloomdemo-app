@@ -5,6 +5,7 @@ import ErrorMessage from '../components/ErrorMessage'
 import FactGroup from '../components/FactGroup'
 import ProfileHero from '../components/ProfileHero'
 import { ProfileFactsSkeleton, ProfileHeroSkeleton } from '../components/ProfileSkeleton'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useUser } from '../hooks/useUser'
 import { ApiError } from '../services/api'
 import { getProfileFacts } from '../utils/getProfileFacts'
@@ -16,10 +17,16 @@ export default function DetailPage() {
   const { user, error, isLoading, retry } = useUser(id)
   const isNotFound = error instanceof ApiError && error.status === 404
 
+  let pageTitle = user?.name
+  if (isLoading) pageTitle = 'Loading profile'
+  else if (isNotFound) pageTitle = 'Profile not found'
+  else if (error) pageTitle = 'Profile unavailable'
+  useDocumentTitle(pageTitle)
+
   function renderHero() {
     if (isLoading) return <ProfileHeroSkeleton />
-    if (isNotFound) return <h1 className="display mt-10 text-[clamp(2.5rem,7vw,5.5rem)] uppercase sm:mt-14">Profile not found</h1>
-    if (error) return <h1 className="display mt-10 text-[clamp(2.5rem,7vw,5.5rem)] uppercase sm:mt-14">Profile unavailable</h1>
+    if (isNotFound) return <h1 className="display mt-10 text-[clamp(1.75rem,6vw_+_0.9rem,5.5rem)] uppercase sm:mt-14">Profile not found</h1>
+    if (error) return <h1 className="display mt-10 text-[clamp(1.75rem,6vw_+_0.9rem,5.5rem)] uppercase sm:mt-14">Profile unavailable</h1>
     return <ProfileHero user={user} />
   }
 

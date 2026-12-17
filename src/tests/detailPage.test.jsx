@@ -62,7 +62,8 @@ describe('Detail page', () => {
       const fetchMock = stubFetch(() => request.promise)
       renderApp('/users/4')
 
-      expect(screen.getByText('Loading profile…')).toBeInTheDocument()
+      // Even while loading, the page has a level-one heading (screen readers rely on it).
+      expect(screen.getByRole('heading', { level: 1, name: 'Loading profile…' })).toBeInTheDocument()
 
       request.resolve(okResponse(users[3]))
 

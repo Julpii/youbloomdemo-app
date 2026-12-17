@@ -71,12 +71,16 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    /* Safety net for very large text: a long word wraps instead of forcing a sideways scroll. */
+    overflow-wrap: break-word;
   }
 
   h1,
   h2,
   h3 {
     text-wrap: balance;
+    /* With very large system text a long word can be wider than the screen: wrap it, don't scroll sideways. */
+    overflow-wrap: anywhere; /* unlike break-word, this also lets grid and flex items shrink */
   }
 
   /* The ring colour is set on every element up front, so it never animates in from currentColor
@@ -112,7 +116,9 @@
   /* Darkens the bottom of the login photo so text stays readable. Flat ink tint + one oklch gradient. */
   .photo-scrim {
     background-color: oklch(0.178 0.003 68 / 0.3);
-    background-image: linear-gradient(to top in oklch, var(--color-ink), transparent 60%);
+    background-image:
+      linear-gradient(to bottom in oklch, oklch(0.178 0.003 68 / 0.6), transparent 28%),
+      linear-gradient(to top in oklch, var(--color-ink), transparent 60%);
   }
 
   /* One quiet page-load fade; the only non-interaction motion in the app */

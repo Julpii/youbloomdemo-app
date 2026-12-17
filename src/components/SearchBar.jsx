@@ -35,9 +35,9 @@ export default function SearchBar({ value, onChange, label, placeholder, disable
           disabled={disabled}
           onChange={(event) => onChange(event.target.value)}
           className={
-            'h-14 w-full rounded-control border border-line-dark bg-charcoal pl-12 pr-14 text-base text-paper ' +
-            'placeholder:text-muted-dark transition-colors duration-150 ease-out-soft hover:border-paper/30 ' +
-            'disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-line-dark ' +
+            'h-14 w-full rounded-control border border-paper/40 bg-charcoal pl-12 pr-14 text-base text-paper ' +
+            'placeholder:text-muted-dark transition-colors duration-150 ease-out-soft hover:border-paper/60 ' +
+            'disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-paper/40 ' +
             '[&::-webkit-search-cancel-button]:hidden'
           }
         />

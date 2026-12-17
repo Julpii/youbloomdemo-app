@@ -29,6 +29,17 @@ describe('Login page', () => {
     expect(screen.getByRole('heading', { name: /welcome back/i })).toBeInTheDocument()
   })
 
+  it('links the error message to the field, so screen readers read it with the input', async () => {
+    const user = userEvent.setup()
+    renderApp('/login')
+    const input = screen.getByLabelText('Phone number')
+    expect(input).toHaveAccessibleDescription('Include your country code, for example +254 for Kenya.')
+
+    await submitPhone(user, '0712345678')
+
+    expect(input).toHaveAccessibleDescription(/start with a country code, for example \+254\..*include your country code/i)
+  })
+
   it('rejects a number without a country code', async () => {
     const user = userEvent.setup()
     renderApp('/login')

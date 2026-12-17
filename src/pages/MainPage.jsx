@@ -5,6 +5,7 @@ import ErrorMessage from '../components/ErrorMessage'
 import SearchBar from '../components/SearchBar'
 import UserList from '../components/UserList'
 import UserListSkeleton from '../components/UserListSkeleton'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { useUsers } from '../hooks/useUsers'
 import { filterUsers } from '../utils/filterUsers'
 
@@ -15,6 +16,7 @@ function describeResults(totalCount, visibleCount, isFiltering) {
 }
 
 export default function MainPage() {
+  useDocumentTitle('Community profiles')
   const { users, error, isLoading, retry } = useUsers()
   const [query, setQuery] = useState('')
 
@@ -56,7 +58,7 @@ export default function MainPage() {
     <>
       <section className="surface-dark bg-ink text-paper">
         <div className="mx-auto max-w-280 px-5 pb-10 pt-12 sm:px-8 sm:pb-14 sm:pt-16 lg:px-12">
-          <h1 className="display text-[clamp(3rem,9vw,7rem)] uppercase">Community profiles</h1>
+          <h1 className="display text-[clamp(1.75rem,7vw_+_0.9rem,7rem)] uppercase">Community profiles</h1>
           <p className="mt-5 max-w-[52ch] text-lg text-muted-dark">
             A look at how youbloom could bring creators, artists and fans together in one directory.
             These are placeholder records from JSONPlaceholder, not real people.

@@ -9,7 +9,7 @@ export default function UserRow({ user }) {
     <Link
       to={`/users/${user.id}`}
       className={
-        'group -mx-3 grid grid-cols-[auto_1fr_auto] items-center gap-x-4 px-3 py-5 ' +
+        'group grid grid-cols-[auto_1fr_auto] items-center gap-x-4 px-3 py-5 ' +
         'transition-colors duration-150 ease-out-soft hover:bg-text/5 ' +
         'sm:grid-cols-[auto_1fr_11rem_auto] sm:gap-x-6'
       }
@@ -18,7 +18,7 @@ export default function UserRow({ user }) {
         name={user.name}
         className="size-12 text-xl transition-colors duration-150 ease-out-soft group-hover:bg-red"
       />
-      <span className="min-w-0">
+      <span className="min-w-0 [overflow-wrap:anywhere]">
         <span className="block text-xl font-medium transition-colors duration-150 ease-out-soft group-hover:text-red sm:text-2xl">
           {user.name}
         </span>
