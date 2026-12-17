@@ -1,0 +1,127 @@
+/* Fonts (self-hosted via @fontsource, so the app works offline) */
+@import '@fontsource-variable/archivo/standard.css'; /* weight 100-900 + width 62-125% */
+@import '@fontsource-variable/instrument-sans/index.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+@import 'tailwindcss';
+
+/*
+ * Design tokens (see design spec).
+ * Colours are authored in OKLCH; the hex equivalents are in the comments.
+ * Tailwind turns each token into utilities: bg-ink, text-paper, font-display, rounded-control ...
+ */
+@theme {
+  /* Typography */
+  --font-display: 'Archivo Variable', 'Arial Narrow', Arial, sans-serif;
+  --font-sans: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Dark surfaces (depth comes from lighter tones, not shadows) */
+  --color-ink: oklch(0.178 0.003 68); /* #121110 */
+  --color-charcoal: oklch(0.219 0.005 68); /* #1C1A18 */
+  --color-raised: oklch(0.258 0.009 75); /* #26231F */
+
+  /* Light surfaces and text */
+  --color-paper: oklch(0.951 0.012 80); /* #F3EEE6 */
+  --color-paper-2: oklch(0.915 0.018 81); /* #E9E2D6 */
+  --color-text: oklch(0.211 0.005 68); /* #1A1816 */
+  --color-muted: oklch(0.503 0.018 77); /* #6A6359  secondary text on paper */
+  --color-muted-dark: oklch(0.7 0.018 76); /* #A59D92  secondary text on dark */
+
+  /* Brand red: actions and identity only */
+  --color-red: oklch(0.505 0.188 26); /* #B81D24 */
+  --color-red-hover: oklch(0.451 0.169 25); /* #9E1620 */
+  --color-red-on-dark: oklch(0.688 0.165 21); /* #EF6A6E */
+  --color-error: oklch(0.501 0.178 29); /* #B3261E  always paired with icon + text */
+
+  /* Borders are alpha colours so they adapt to whatever surface they sit on */
+  --color-line: rgb(0 0 0 / 0.12);
+  --color-line-dark: rgb(255 255 255 / 0.1);
+
+  /* Radii: nested rule is inner = outer - padding (10px control, 4px inset => 6px inner) */
+  --radius-control: 10px;
+  --radius-inner: 6px;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@layer base {
+  :root {
+    --focus-ring: var(--color-red);
+  }
+
+  /* Anything on a dark surface gets the lighter red focus ring */
+  .surface-dark {
+    --focus-ring: var(--color-red-on-dark);
+  }
+
+  html {
+    background-color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-paper);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-red);
+    color: var(--color-paper);
+  }
+}
+
+@layer components {
+  /* Poster-style headline: condensed, heavy, tight */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 70%;
+    line-height: 0.92;
+    letter-spacing: -0.005em;
+  }
+
+  /* One quiet page-load fade; the only non-interaction motion in the app */
+  .page-in {
+    animation: page-in 200ms var(--ease-out-soft) both;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
