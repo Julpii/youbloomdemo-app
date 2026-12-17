@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import GuestRoute from './components/GuestRoute'
 import Layout from './components/Layout'
 import ProtectedRoute from './components/ProtectedRoute'
+import DetailPage from './pages/DetailPage'
 import LoginPage from './pages/LoginPage'
 import MainPage from './pages/MainPage'
 
@@ -15,6 +16,7 @@ export default function App() {
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
           <Route path="/users" element={<MainPage />} />
+          <Route path="/users/:id" element={<DetailPage />} />
         </Route>
       </Route>
 
