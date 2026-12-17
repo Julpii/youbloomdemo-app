@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { users } from '../test/fixtures/users'
+import { users } from '../test-utils/fixtures/users'
 import { getProfileFacts } from '../utils/getProfileFacts'
 
 describe('getProfileFacts', () => {

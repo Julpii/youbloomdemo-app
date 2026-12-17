@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { users } from '../test/fixtures/users'
+import { users } from '../test-utils/fixtures/users'
 import { filterUsers } from '../utils/filterUsers'
 
 const names = (list) => list.map((user) => user.name)

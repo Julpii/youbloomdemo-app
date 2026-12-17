@@ -1,9 +1,9 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { renderApp } from '../test/renderApp'
-import { deferred, okResponse, stubFetch, usersApi } from '../test/mockFetch'
-import { users } from '../test/fixtures/users'
+import { renderApp } from '../test-utils/renderApp'
+import { deferred, okResponse, stubFetch, usersApi } from '../test-utils/mockFetch'
+import { users } from '../test-utils/fixtures/users'
 
 describe('Page titles', () => {
   beforeEach(() => {

@@ -35,9 +35,8 @@
   --color-red-on-dark: oklch(0.688 0.165 21); /* #EF6A6E */
   --color-error: oklch(0.501 0.178 29); /* #B3261E  always paired with icon + text */
 
-  /* Borders are alpha colours so they adapt to whatever surface they sit on */
+  /* Hairline dividers are alpha colours so they adapt to the surface they sit on */
   --color-line: rgb(0 0 0 / 0.12);
-  --color-line-dark: rgb(255 255 255 / 0.1);
 
   /* Radii: nested rule is inner = outer - padding (10px control, 4px inset => 6px inner) */
   --radius-control: 10px;

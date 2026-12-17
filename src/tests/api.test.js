@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ApiError, fetchUserById, fetchUsers, getCachedUser, getCachedUsers } from '../services/api'
-import { users } from '../test/fixtures/users'
-import { errorResponse, okResponse, stubFetch, usersApi } from '../test/mockFetch'
+import { users } from '../test-utils/fixtures/users'
+import { errorResponse, okResponse, stubFetch, usersApi } from '../test-utils/mockFetch'
 
 describe('fetchUsers', () => {
   it('requests the JSONPlaceholder users endpoint and returns the list', async () => {

@@ -31,5 +31,9 @@
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.3",
     "vitest": "^5.1.2"
+  },
+  "description": "Sample community directory for youbloom: React technical assessment (login, searchable list, detail page)",
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

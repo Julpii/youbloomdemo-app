@@ -2,8 +2,8 @@ import { renderHook, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useAuth } from '../hooks/useAuth'
-import { renderApp } from '../test/renderApp'
-import { stubFetch, usersApi } from '../test/mockFetch'
+import { renderApp } from '../test-utils/renderApp'
+import { stubFetch, usersApi } from '../test-utils/mockFetch'
 
 afterEach(() => {
   vi.restoreAllMocks()

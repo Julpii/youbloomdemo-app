@@ -1,9 +1,9 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { renderApp } from '../test/renderApp'
-import { deferred, errorResponse, okResponse, stubFetch, usersApi } from '../test/mockFetch'
-import { users } from '../test/fixtures/users'
+import { renderApp } from '../test-utils/renderApp'
+import { deferred, errorResponse, okResponse, stubFetch, usersApi } from '../test-utils/mockFetch'
+import { users } from '../test-utils/fixtures/users'
 
 const profileHeading = (name) => screen.findByRole('heading', { level: 1, name })
 const fact = (label) => screen.getByText(label, { selector: 'dt' }).nextElementSibling

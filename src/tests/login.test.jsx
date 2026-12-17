@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { renderApp } from '../test/renderApp'
+import { renderApp } from '../test-utils/renderApp'
 
 async function submitPhone(user, value) {
   const input = screen.getByLabelText('Phone number')

@@ -1,9 +1,9 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { renderApp } from '../test/renderApp'
-import { users } from '../test/fixtures/users'
-import { deferred, errorResponse, okResponse, stubFetch } from '../test/mockFetch'
+import { renderApp } from '../test-utils/renderApp'
+import { users } from '../test-utils/fixtures/users'
+import { deferred, errorResponse, okResponse, stubFetch } from '../test-utils/mockFetch'
 
 const listItems = () => within(screen.getByRole('list')).getAllByRole('listitem')
 const searchBox = () => screen.getByRole('searchbox', { name: 'Search profiles' })
