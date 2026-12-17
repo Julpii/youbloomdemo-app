@@ -1,18 +1,22 @@
-import { screen } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { renderApp } from '../test-utils/renderApp'
 import { deferred, okResponse, stubFetch, usersApi } from '../test-utils/mockFetch'
 import { users } from '../test-utils/fixtures/users'
 
+// The title is set in an effect, which React runs just after the screen updates.
+// So after waiting for something to appear we also wait for the title, instead of assuming it is ready.
+const expectTitle = (title) => waitFor(() => expect(document.title).toBe(title))
+
 describe('Page titles', () => {
   beforeEach(() => {
     document.title = 'unset'
   })
 
-  it('names the login page', () => {
+  it('names the login page', async () => {
     renderApp('/login')
-    expect(document.title).toBe('Log in | youbloom')
+    await expectTitle('Log in | youbloom')
   })
 
   it('names the main page', async () => {
@@ -21,7 +25,7 @@ describe('Page titles', () => {
     renderApp('/users')
 
     await screen.findByRole('list')
-    expect(document.title).toBe('Community profiles | youbloom')
+    await expectTitle('Community profiles | youbloom')
   })
 
   it('names a profile page after the person, and changes it when you move on', async () => {
@@ -32,11 +36,11 @@ describe('Page titles', () => {
 
     await user.click(await screen.findByRole('link', { name: /ervin howell/i }))
     await screen.findByRole('heading', { level: 1, name: 'Ervin Howell' })
-    expect(document.title).toBe('Ervin Howell | youbloom')
+    await expectTitle('Ervin Howell | youbloom')
 
     await user.click(screen.getByRole('link', { name: /back to profiles/i }))
     await screen.findByRole('list')
-    expect(document.title).toBe('Community profiles | youbloom')
+    await expectTitle('Community profiles | youbloom')
   })
 
   it('says when a profile is loading, then names it', async () => {
@@ -45,11 +49,11 @@ describe('Page titles', () => {
     stubFetch(() => request.promise)
     renderApp('/users/2')
 
-    expect(document.title).toBe('Loading profile | youbloom')
+    await expectTitle('Loading profile | youbloom')
 
     request.resolve(okResponse(users[1]))
     await screen.findByRole('heading', { level: 1, name: 'Ervin Howell' })
-    expect(document.title).toBe('Ervin Howell | youbloom')
+    await expectTitle('Ervin Howell | youbloom')
   })
 
   it('says so when a profile is not found', async () => {
@@ -58,6 +62,6 @@ describe('Page titles', () => {
     renderApp('/users/999')
 
     await screen.findByRole('heading', { level: 1, name: 'Profile not found' })
-    expect(document.title).toBe('Profile not found | youbloom')
+    await expectTitle('Profile not found | youbloom')
   })
 })

@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { renderApp } from '../test-utils/renderApp'
@@ -96,8 +96,9 @@ describe('Detail page', () => {
       await user.click(await screen.findByRole('link', { name: /ervin howell/i }))
       await profileHeading('Ervin Howell')
 
-      expect(window.scrollTo).toHaveBeenCalledWith(0, 0)
-      expect(screen.getByRole('main')).toHaveFocus()
+      // Scroll and focus are reset in an effect, which runs just after the new page appears.
+      await waitFor(() => expect(window.scrollTo).toHaveBeenCalledWith(0, 0))
+      await waitFor(() => expect(screen.getByRole('main')).toHaveFocus())
 
       // Tab continues from the top of the content: the first control is "Back to profiles".
       await user.tab()
