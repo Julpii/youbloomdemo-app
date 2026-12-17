@@ -124,7 +124,7 @@ describe('Main page', () => {
     const fetchMock = await renderLoadedMainPage()
 
     await user.click(screen.getByRole('link', { name: /clementine bauch/i }))
-    expect(await screen.findByRole('heading', { name: 'Profile 3' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Clementine Bauch' })).toBeInTheDocument()
 
     await user.click(screen.getByRole('link', { name: /back to profiles/i }))
 

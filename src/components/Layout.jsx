@@ -1,4 +1,5 @@
-import { Link, Outlet } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { Link, Outlet, useLocation } from 'react-router-dom'
 import { LogOut } from 'lucide-react'
 import Button from './Button'
 import Wordmark from './Wordmark'
@@ -7,6 +8,20 @@ import { useAuth } from '../hooks/useAuth'
 // Shared frame for the protected pages: top bar, page content, footer.
 export default function Layout() {
   const { logout } = useAuth()
+  const { pathname } = useLocation()
+  const mainRef = useRef(null)
+  const previousPathname = useRef(pathname)
+
+  // When the address changes (list -> profile -> list) a single-page app does not reload, so the
+  // browser would keep the old scroll position and leave keyboard focus on a link that is gone.
+  // Reset both: scroll to the top and move focus to the page content, so Tab continues from there.
+  // (Comparing with the previous address means the very first page load is left alone.)
+  useEffect(() => {
+    if (previousPathname.current === pathname) return
+    previousPathname.current = pathname
+    window.scrollTo(0, 0)
+    mainRef.current?.focus({ preventScroll: true })
+  }, [pathname])
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -22,7 +37,7 @@ export default function Layout() {
         </div>
       </header>
 
-      <main className="page-in flex-1">
+      <main ref={mainRef} tabIndex={-1} className="page-in flex-1 focus:outline-none">
         <Outlet />
       </main>
 

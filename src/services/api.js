@@ -51,3 +51,28 @@ export async function fetchUsers(signal) {
   cachedUsers = users
   return users
 }
+
+// Sample profiles are numbered 1, 2, 3 ... Anything else (letters, 0, -1, 1.5) can never exist,
+// so we answer "not found" right away instead of asking the server.
+function isValidUserId(id) {
+  return /^[1-9]\d*$/.test(id)
+}
+
+// Looks in the list we already fetched, so opening a profile from the list needs no request.
+export function getCachedUser(id) {
+  if (cachedUsers === null || !isValidUserId(id)) return null
+  return cachedUsers.find((user) => user.id === Number(id)) ?? null
+}
+
+// Used when the list is not cached: a refresh on /users/3, or a link opened directly.
+export async function fetchUserById(id, signal) {
+  if (!isValidUserId(id)) {
+    throw new ApiError(`No profile has the ID "${id}".`, 404)
+  }
+  const user = await request(`/users/${id}`, signal)
+  if (user === null || typeof user !== 'object' || Array.isArray(user) || user.id === undefined) {
+    // JSONPlaceholder answers an unknown ID with 404, but be safe if it ever sends an empty object.
+    throw new ApiError(`No profile has the ID "${id}".`, 404)
+  }
+  return user
+}
