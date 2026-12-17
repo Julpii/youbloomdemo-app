@@ -79,8 +79,17 @@
     text-wrap: balance;
   }
 
+  /* The ring colour is set on every element up front, so it never animates in from currentColor
+     when an element with transition-colors receives focus. */
+  *,
+  ::before,
+  ::after {
+    outline-color: var(--focus-ring);
+  }
+
   :focus-visible {
-    outline: 2px solid var(--focus-ring);
+    outline-style: solid;
+    outline-width: 2px;
     outline-offset: 2px;
   }
 
@@ -98,6 +107,12 @@
     font-stretch: 70%;
     line-height: 0.92;
     letter-spacing: -0.005em;
+  }
+
+  /* Darkens the bottom of the login photo so text stays readable. Flat ink tint + one oklch gradient. */
+  .photo-scrim {
+    background-color: oklch(0.178 0.003 68 / 0.3);
+    background-image: linear-gradient(to top in oklch, var(--color-ink), transparent 60%);
   }
 
   /* One quiet page-load fade; the only non-interaction motion in the app */
